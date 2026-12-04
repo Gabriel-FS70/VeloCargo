@@ -2,7 +2,6 @@ using System;
 
 namespace VeloCargo.Domain
 {
-    // Classe base abstrata (não pode ser instanciada diretamente, apenas herdada)
     public abstract class Veiculo
     {
         public string Placa { get; set; }
@@ -19,7 +18,6 @@ namespace VeloCargo.Domain
             CapacidadeMaxKg = capacidadeMaxKg;
         }
 
-        // Método abstrato: cada veículo vai implementar sua própria regra de custo
         public abstract double CalcularCustoOperacional(double distanciaKm);
         
         public virtual bool ValidarAptitude(double pesoCarga, bool ehPerecivel)
@@ -28,7 +26,6 @@ namespace VeloCargo.Domain
         }
     }
 
-    // 1. Motocicleta de Entrega Rápida
     public class Motocicleta : Veiculo
     {
         public int Cilindrada { get; set; }
@@ -43,12 +40,10 @@ namespace VeloCargo.Domain
 
         public override double CalcularCustoOperacional(double distanciaKm)
         {
-            // Exemplo de custo base por km para moto
             return distanciaKm * 1.50;
         }
     }
 
-    // 2. Utilitário Urbano (VUC)
     public class UtilitarioUrbano : Veiculo
     {
         public double VolumeInternoM3 { get; set; }
@@ -67,7 +62,6 @@ namespace VeloCargo.Domain
         }
     }
 
-    // 3. Caminhão Refrigerado
     public class CaminhaoRefrigerado : Veiculo
     {
         public double TemperaturaMinimaSuportada { get; set; }
@@ -85,7 +79,6 @@ namespace VeloCargo.Domain
             return distanciaKm * 6.50;
         }
 
-        // Caminhão refrigerado é o único autorizado para cargas perecíveis/farmacêuticas
         public override bool ValidarAptitude(double pesoCarga, bool ehPerecivel)
         {
             if (ehPerecivel && !CertificadoSanitarioValido) return false;
