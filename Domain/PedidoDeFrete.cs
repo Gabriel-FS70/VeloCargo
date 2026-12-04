@@ -67,7 +67,6 @@ namespace VeloCargo.Domain
 
         public List<HistoricoEvento> Historico { get; set; } = new List<HistoricoEvento>();
 
-        // Propriedade calculada dinamicamente: soma o peso de todos os volumes
         public double PesoTotalKg => _volumes.Sum(v => v.PesoIndividualKg);
 
         public PedidoDeFrete(Cliente remetente, Cliente destinatario, double distanciaKm, Veiculo veiculo)
